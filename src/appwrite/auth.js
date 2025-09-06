@@ -21,7 +21,10 @@ export class AuthService {
         const userAccount =   await this.account.create(ID.unique(), email, password, name)
 
             if (userAccount) {
-                return this.login({ email, password });
+              //  return this.login({ email, password });
+              await this.login({ email, password });
+    return this.getCurrentUser();
+
             } else {
                 return userAccount;
             }
@@ -37,7 +40,9 @@ export class AuthService {
 
     async login({ email, password }) {
         try {
-            return await this.account.createEmailSession(email, password)
+            console.log("LOGIN ATTEMPT:", email, password); // Add this
+                    return await this.account.createEmailPasswordSession(email, password);
+
         } catch (error) {
             throw error;
         }
@@ -63,7 +68,7 @@ export class AuthService {
 
     async logout() {
         try {
-            await this.deleteSessions();
+        return await this.account.deleteSessions();
         } catch (error) {
             console.log("appwrite serive:: logout", error);
 
